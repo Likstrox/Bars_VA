@@ -1,5 +1,5 @@
 const PREFIX='bars-va-shell-';
-const CACHE=PREFIX+'v4';
+const CACHE=PREFIX+'v5';
 const root=new URL(self.registration.scope);
 const index=new URL('index.html',root);
 const manifest=new URL('manifest.json',root);
