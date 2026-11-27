@@ -1,5 +1,41 @@
-// Application shell only. Never cache member data, API requests or map tiles.
-const CACHE='bars-va-shell-v1';
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./index.html','./manifest.json'])).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('bars-va-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||e.request.mode!=='navigate'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put('./index.html',copy));}return r}).catch(()=>caches.match('./index.html')))});
+const PREFIX='bars-va-shell-';
+const CACHE=PREFIX+'v2';
+const root=new URL(self.registration.scope);
+const index=new URL('index.html',root);
+const manifest=new URL('manifest.json',root);
+
+self.addEventListener('install',event=>{
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  await cache.addAll([index,manifest].map(url=>new Request(url,{cache:'reload'})));
+  await self.skipWaiting();
+ })());
+});
+
+self.addEventListener('activate',event=>{
+ event.waitUntil((async()=>{
+  const names=await caches.keys();
+  await Promise.all(names.filter(name=>name.startsWith(PREFIX)&&name!==CACHE).map(name=>caches.delete(name)));
+  await self.clients.claim();
+ })());
+});
+
+self.addEventListener('fetch',event=>{
+ const {request}=event;
+ if(request.method!=='GET'||request.mode!=='navigate')return;
+ const url=new URL(request.url);
+ if(url.origin!==root.origin||(url.pathname!==root.pathname&&url.pathname!==index.pathname))return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(CACHE);
+  let response;
+  try{
+   response=await fetch(new Request(request,{cache:'no-cache'}));
+  }catch(error){
+   return await cache.match(index)||Response.error();
+  }
+  if(response.ok && !response.redirected && response.headers.get('content-type')?.includes('text/html')){
+   try{await cache.put(index,response.clone());}catch{}
+  }
+  return response;
+ })());
+});
