@@ -1,80 +1,17 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11101d"><meta name="robots" content="noindex,nofollow"><title>Bars VA</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous"><style>
 :root{--bg:#0d0c17;--panel:#171625;--panel2:#201e32;--line:#34304b;--text:#f5f3ff;--muted:#a8a4bd;--accent:#a78bfa;--blue:#60a5fa;--danger:#fb7185;--green:#4ade80;--radius:18px;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#30204e 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:44px;font-weight:650}button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:linear-gradient(115deg,#7041dc,#4163d9);border:0;color:white}.danger{color:var(--danger)}a{color:var(--blue)}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#12111e;color:var(--text);padding:12px;min-height:44px}input[type=checkbox]{width:auto;min-height:0;accent-color:var(--accent)}textarea{min-height:90px;resize:vertical}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-1px}h2{font-size:24px;letter-spacing:-.6px}h3{font-size:17px}small,.muted{color:var(--muted)}.wrap{max-width:1200px;margin:auto;padding:0 20px}header{position:sticky;top:0;z-index:1000;background:#11101df5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.head{display:flex;align-items:center;justify-content:space-between;padding:13px 0;gap:10px}.brand{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#a855f7,#2563eb);font-size:23px;box-shadow:0 0 25px #8b5cf633}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;font-weight:800}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.banner{background:#39254f;color:#e9d5ff;padding:8px 15px;text-align:center;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat{background:linear-gradient(145deg,#211b35,var(--panel));padding:14px;border:1px solid var(--line);border-radius:15px}.stat b{display:block;font-size:25px;line-height:1.3}.stat span{color:var(--muted);font-size:12px}nav{display:flex;gap:8px;margin:15px 0}nav button{flex:1}nav button.active{background:#30234d;color:#ddd0ff;border-color:#8261e9}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:12px 0}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.map{height:58vh;min-height:340px;background:#201c33;border-radius:15px;z-index:1}.leaflet-container{font-family:inherit}.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.76) saturate(.64)}.pin{border:3px solid var(--pin);border-radius:50%;background:#171522;color:#fff;font-size:12px;font-weight:800;width:40px;height:40px;display:grid;place-items:center;box-shadow:0 0 12px #000b,0 0 9px var(--pin)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#201c33;color:white}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.barcard{position:relative;background:linear-gradient(145deg,#201a32,#181725);border:1px solid var(--line);padding:16px;border-radius:17px}.barcard h3{padding-right:52px}.rating{position:absolute;right:14px;top:14px;font-size:25px;font-weight:800;color:#ddd0ff}.barcard .meta{font-size:12px;color:var(--muted);margin:5px 0 12px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{font-size:12px;background:#28253c;padding:4px 9px;border-radius:20px}.barcard .actions{margin-top:12px}.status{font-size:12px;font-weight:700}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.price-row,.review{padding:12px 0;border-bottom:1px solid var(--line)}.review:last-child,.price-row:last-child{border-bottom:0}.score-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:7px 0}.score-grid button{padding:7px 0;min-height:42px;font-size:13px}.score-grid button.chosen{background:#8052d8;border-color:#bca4ff}.barline{display:grid;grid-template-columns:110px 1fr 45px;align-items:center;gap:8px;margin:8px 0;font-size:13px}.track{height:7px;background:#34304a;border-radius:10px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#7950d9,#60a5fa)}dialog{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:20px;width:min(740px,96vw);max-height:90dvh;padding:0;overflow:auto;box-shadow:0 15px 80px #0009}dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}.modalhead{position:sticky;top:0;background:#171625f7;padding:15px 20px;border-bottom:1px solid var(--line);z-index:3}.modalbody{padding:20px}.section{margin:20px 0;padding-top:14px;border-top:1px solid var(--line)}.photo{max-width:100%;max-height:220px;object-fit:cover;border-radius:12px;display:block;margin:10px 0}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);z-index:2000;background:#30254d;border:1px solid #9473e8;padding:13px 18px;border-radius:13px;max-width:90vw;box-shadow:0 8px 35px #0009}.hidden{display:none!important}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--accent)}.scroll{overflow:auto}.foot{padding:22px 0 90px;text-align:center;color:var(--muted);font-size:12px}.empty{padding:30px;text-align:center;color:var(--muted)}@media(max-width:650px){.wrap{padding:0 12px}.head{padding:10px 0}.brand{gap:8px}.logo{width:36px;height:36px}.eyebrow{font-size:9px}h1{font-size:22px}.head button{padding:8px;min-height:40px;font-size:12px}.stats{grid-template-columns:repeat(2,1fr);gap:7px;margin:12px 0}.stat{padding:10px}.stat b{font-size:22px}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.map{height:52vh}.panel{padding:12px}.cards{grid-template-columns:1fr}nav{position:fixed;bottom:0;left:0;right:0;background:#11101df7;padding:8px 10px max(8px,env(safe-area-inset-bottom));z-index:1000;margin:0;border-top:1px solid var(--line)}nav button{font-size:13px}.modalbody{padding:15px}.two{gap:8px}.score-grid{gap:3px}.score-grid button{min-height:40px}dialog{max-height:94dvh}.legend{gap:8px}.foot{padding-bottom:100px}} 
-.access-panel{max-width:450px;margin:36px auto}.access-panel button{width:100%;margin-top:12px}.access-error{color:var(--danger);margin:8px 0}.access-error:empty{display:none}#demo-link{display:inline-block;margin-top:12px}.pin.closed{background:#050507;border-color:#050507;box-shadow:0 0 0 1px #ffffffba,0 2px 7px #000a;font-size:24px}.closed-dot{box-shadow:0 0 0 1px #ffffff80}#identity{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:380px){#identity{max-width:62px}.head .actions{gap:4px}.head button{padding:7px}.eyebrow{letter-spacing:1px}}
-</style></head><body><header><div class="wrap head"><div class="brand"><div class="logo">✦</div><div><div class="eyebrow">Guide collaboratif</div><h1 id="title">Bars VA</h1></div></div><div class="actions"><button id="refresh" class="hidden" title="Actualiser" aria-label="Actualiser">↻</button><button id="identity" class="hidden">Profil</button><button id="admin" class="hidden">Admin</button><button id="access-logout" class="hidden">Quitter</button></div></div><div id="banner" class="banner hidden"></div></header><main id="access" class="wrap"><section class="panel access-panel" aria-labelledby="access-title"><h2 id="access-title">Accéder à Bars VA</h2><form id="access-form"><label for="access-code">Code d’accès</label><input type="password" id="access-code" required maxlength="200" autocomplete="off"><button id="access-submit" class="primary">Entrer</button><p id="access-error" class="access-error" role="alert"></p></form><p id="demo-hint" class="muted hidden">Codes fictifs de démonstration<br><code>demo-membre</code>, <code>demo-admin</code> ou <code>demo-proprio</code></p><a id="demo-link" class="hidden">Essayer la démo</a></section></main><main id="app" class="wrap hidden"><div id="stats" class="stats"></div><nav><button id="tab-map" class="active">⌖ Carte</button><button id="add" class="primary">＋ Ajouter</button><button id="tab-rank">▤ Classement</button></nav><section id="map-section" class="panel"><div class="row"><div><h2>Explorer Valenciennes</h2><small>Toucher un repère ou une zone vide.</small></div><button id="geo-open">⌕ Adresse</button></div><div id="legend" class="legend"></div><label><input id="map-hide-closed" type="checkbox"> Masquer les établissements fermés</label><div id="map" class="map"></div><div id="unmapped" class="muted" style="margin-top:8px"></div></section><section id="rank-section" class="hidden"><div class="row"><h2>Classement de la liste</h2><button id="compare">Comparer (0)</button></div><div class="toolbar"><input id="search" placeholder="Rechercher un bar…"><select id="type-filter"></select><select id="sort"></select><select id="status-filter"></select></div><div class="actions" style="margin-bottom:12px"><label><input id="private-filter" type="checkbox"> Privatisables</label><label><input id="fav-filter" type="checkbox"> Favoris</label><label id="short-filter-label" class="hidden"><input id="short-filter" type="checkbox"> Présélection</label><label><input id="rank-hide-closed" type="checkbox"> Masquer les établissements fermés</label></div><div id="cards" class="cards"></div></section><div class="foot">Bars VA · Les notes de la liste priment. <span id="sync"></span></div></main><dialog id="dialog"><div class="modalhead row"><h3 id="modal-title"></h3><button id="close" aria-label="Fermer">✕</button></div><div id="modal" class="modalbody"></div></dialog><div id="toast" class="toast hidden" role="status"></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><script>
+.access-panel{max-width:450px;margin:36px auto}.access-panel button{width:100%;margin-top:12px}.access-error{color:var(--danger);margin:8px 0}.access-error:empty{display:none}.pin.closed{background:#050507;border-color:#050507;box-shadow:0 0 0 1px #ffffffba,0 2px 7px #000a;font-size:24px}.closed-dot{box-shadow:0 0 0 1px #ffffff80}#identity{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:380px){#identity{max-width:62px}.head .actions{gap:4px}.head button{padding:7px}.eyebrow{letter-spacing:1px}}
+</style></head><body><header><div class="wrap head"><div class="brand"><div class="logo">✦</div><div><div class="eyebrow">Guide collaboratif</div><h1 id="title">Bars VA</h1></div></div><div class="actions"><button id="refresh" class="hidden" title="Actualiser" aria-label="Actualiser">↻</button><button id="identity" class="hidden">Profil</button><button id="admin" class="hidden">Admin</button><button id="access-logout" class="hidden">Quitter</button></div></div><div id="banner" class="banner hidden"></div></header><main id="access" class="wrap"><section class="panel access-panel" aria-labelledby="access-title"><h2 id="access-title">Accéder à Bars VA</h2><form id="access-form"><label for="access-code">Code d’accès</label><input type="password" id="access-code" required maxlength="200" autocomplete="off"><button id="access-submit" class="primary">Entrer</button><p id="access-error" class="access-error" role="alert"></p></form></section></main><main id="app" class="wrap hidden"><div id="stats" class="stats"></div><nav><button id="tab-map" class="active">⌖ Carte</button><button id="add" class="primary">＋ Ajouter</button><button id="tab-rank">▤ Classement</button></nav><section id="map-section" class="panel"><div class="row"><div><h2>Explorer Valenciennes</h2><small>Toucher un repère ou une zone vide.</small></div><button id="geo-open">⌕ Adresse</button></div><div id="legend" class="legend"></div><label><input id="map-hide-closed" type="checkbox"> Masquer les établissements fermés</label><div id="map" class="map"></div><div id="unmapped" class="muted" style="margin-top:8px"></div></section><section id="rank-section" class="hidden"><div class="row"><h2>Classement de la liste</h2><button id="compare">Comparer (0)</button></div><div class="toolbar"><input id="search" placeholder="Rechercher un bar…"><select id="type-filter"></select><select id="sort"></select><select id="status-filter"></select></div><div class="actions" style="margin-bottom:12px"><label><input id="private-filter" type="checkbox"> Privatisables</label><label><input id="fav-filter" type="checkbox"> Favoris</label><label id="short-filter-label" class="hidden"><input id="short-filter" type="checkbox"> Présélection</label><label><input id="rank-hide-closed" type="checkbox"> Masquer les établissements fermés</label></div><div id="cards" class="cards"></div></section><div class="foot">Bars VA · Les notes de la liste priment. <span id="sync"></span></div></main><dialog id="dialog"><div class="modalhead row"><h3 id="modal-title"></h3><button id="close" aria-label="Fermer">✕</button></div><div id="modal" class="modalbody"></div></dialog><div id="toast" class="toast hidden" role="status"></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><script>
 // ================= RÉGLAGES =================
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4ONF8PjkH3KlyrE2_cYUbaSrO1XojmLZYE_0C9-Yey7cXcP1FHZmXGW2Bw1hC7pm0/exec'; // Coller ici l'URL /exec de Google Apps Script
 const CONFIG={title:'Bars VA',center:[50.3575,3.5235],refresh:60000,colors:{accent:'#a78bfa',blue:'#60a5fa'},articles:['Pinte (blonde)','Demi','Pinte en happy hour','Jäger bomb','Shooter','Mètre de shooters','Cocktail','Pichet / girafe','Soft'],categories:{global:'Globale',prix:'Prix (10 = pas cher)',place:'Place (10 = 50 personnes)',ambiance:'Ambiance / musique',accueil:'Accueil / gérant'}};
 const TYPES=['Bar','Pub','Bar à bières','Bar à cocktails','Bar dansant','Autre'];const STATUTS=['rouge','orange','jaune','vert','ferme'];const DEMARCHAGE=['Pas encore contacté','Contacté','En négociation','Partenariat accepté','Refusé'];const CHAMPS_NOTE=['global','prix','place','ambiance','accueil'];
 const STATUS={rouge:['#ef4444','Pas encore testé'],orange:['#f97316','À tester en priorité'],jaune:['#eab308','Tests en cours'],vert:['#22c55e','Suffisamment testé'],ferme:['#050507','Fermé']};
 // ================= FIN RÉGLAGES =================
-const MEMBER_BAR_FIELDS = 'id nom adresse lat lng type happy capacite privatisable infos ajoutePar date statut photo terrasse dj horaires externe source externeDate'.split(' ');
-const MEMBER_ACTIONS = ['read','addBar','addAvis','setPrix'];
-const ADMIN_ACTIONS = ['adminData','export','editBar','setStatus','deleteBar','restoreBar','deleteAvis','deletePrix'];
-const OWNER_ACTIONS = ['backup','restoreBackup','seed'];
-
 function isAdmin(role){return role==='admin'||role==='owner';}
-
-function priceSnapshot_(value){
- try {
-  const row=JSON.parse(value);
-  if(!row || typeof row.article!=='string' || !Object.prototype.hasOwnProperty.call(row,'prix'))return null;
-  return {article:row.article,prix:row.prix};
- } catch {return null;}
-}
-
-function view_(d,role,identity){
- const active=d.bars.filter(b=>!b.supprime);
- const ids=new Set(active.map(b=>b.id));
- const admin=isAdmin(role);
- const priceHistory=d.history
-  .filter(h=>ids.has(h.barId)&&['setPrix','addBar','deletePrix'].includes(h.action))
-  .map(h=>{
-   const before=priceSnapshot_(h.avant),after=priceSnapshot_(h.apres);
-   return before||after ? {barId:h.barId,date:h.date,auteur:h.auteur,avant:JSON.stringify(before),apres:JSON.stringify(after)} : null;
-  }).filter(Boolean).slice(-1500);
- return {
-  bars:admin?active:active.map(b=>Object.fromEntries(MEMBER_BAR_FIELDS.map(k=>[k,b[k]]))),
-  avis:d.avis.filter(a=>ids.has(a.barId)).map(a=>{
-   const {identite,...review}=a;
-   return admin||(identity&&identite===identity)?{...review,identite}:review;
-  }),
-  prix:d.prix.filter(p=>ids.has(p.barId)),
-  priceHistory
- };
-}
-
-// === MOTEUR PARTAGÉ AVEC LE MODE DÉMO ===
 function clean(v,max=300){return String(v??'').trim().slice(0,max);}
 function key(v){return clean(v,150).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ');}
-function num(v,min,max,required=false,integer=false){if(v===''||v===null||v===undefined){if(required)throw Error('Valeur obligatoire');return '';}if(typeof v!=='number'&&typeof v!=='string')throw Error('Nombre invalide');const n=Number(String(v).replace(',','.'));if(!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw Error('Valeur hors limites : '+min+' à '+max);return n;}
-function choice(v,items,def){return items.includes(v)?v:def;}
-function photo_(v){v=clean(v,49000);if(!v)return '';if(/^https:\/\//i.test(v)&&v.length<2048)return v;if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<48000)return v;throw Error('Photo invalide ou trop grande');}
-function barFields(b){const nom=clean(b.nom,120);if(!nom)throw Error('Nom du bar obligatoire');const lat=num(b.lat,50.25,50.47),lng=num(b.lng,3.35,3.7);if((lat==='')!==(lng===''))throw Error('Coordonnées incomplètes');return {nom,adresse:clean(b.adresse,250),lat,lng,type:choice(b.type,TYPES,'Autre'),happy:clean(b.happy),capacite:num(b.capacite,1,10000,false,true),privatisable:choice(b.privatisable,['Oui','Non','Je sais pas'],'Je sais pas'),infos:clean(b.infos,1500),photo:photo_(b.photo),terrasse:choice(b.terrasse,['Oui','Non','Je sais pas'],'Je sais pas'),dj:choice(b.dj,['Oui','Non','Je sais pas'],'Je sais pas'),horaires:clean(b.horaires,500),contact:clean(b.contact,250),tarif:num(b.tarif,0,100000),minimum:num(b.minimum,0,100000)};}
-function mutate(d,q,role,uuid,now){const action=q.action, actor=clean(q.prenom,60), identite=key(q.identite), date=now();const admin=isAdmin(role);const bar=d.bars.find(b=>b.id===q.barId);const active=bar&&!bar.supprime;const audit=(id,before,after)=>{const summary=o=>JSON.stringify(o??null,(k,v)=>k==='photo'&&v?'[photo]':v).slice(0,12000);d.history.push({date,auteur:admin?'Admin '+role:actor,action,barId:id,avant:summary(before),apres:summary(after)});};
- const requireActor=()=>{if(!actor||!identite)throw Error('Renseigner prénom et nom');};const requireAdmin=()=>{if(!admin)throw Error('Administrateur requis');};
- function priceList(id,items){if(!Array.isArray(items)||items.length>60)throw Error('Liste de prix invalide');const validated=items.map(x=>{const article=clean(x.article,90);if(!article)throw Error('Nom article obligatoire');const prix=num(x.prix,0,10000);return {article,prix};});validated.forEach(({article,prix})=>{const i=d.prix.findIndex(p=>p.barId===id&&key(p.article)===key(article));const old=i<0?null:d.prix[i];if(prix===''){if(i>=0){d.prix.splice(i,1);audit(id,old,null);}return;}if(old&&Number(old.prix)===prix)return;const row={barId:id,article:old?old.article:article,prix,prenom:actor,date};if(i<0)d.prix.push(row);else d.prix[i]=row;audit(id,old,row);});}
- if(action==='addBar'){requireActor();const fields=barFields(q.bar||{});if(!admin){delete fields.contact;delete fields.tarif;delete fields.minimum;}if(d.bars.some(b=>!b.supprime&&key(b.nom)===key(fields.nom)))throw Error('Ce nom de bar existe déjà');const id=uuid();priceList(id,q.prices||[]);const b={...fields,id,ajoutePar:actor,date,statut:'rouge',demarchage:DEMARCHAGE[0],shortlist:false,supprime:false};d.bars.push(b);audit(id,null,b);return;}
- if(action==='restoreBar'){requireAdmin();if(!bar)throw Error('Bar introuvable');bar.supprime=false;audit(bar.id,true,false);return;}
- if(!active)throw Error('Bar introuvable');
- if(action==='addAvis'){requireActor();const r={barId:bar.id,prenom:actor,identite,date,commentaire:clean(q.commentaire,1500)};CHAMPS_NOTE.forEach(k=>r[k]=num(q[k],1,10,k==='global',true));const i=d.avis.findIndex(a=>a.barId===bar.id&&a.identite===identite);const old=i<0?null:d.avis[i];if(i<0)d.avis.push(r);else d.avis[i]=r;audit(bar.id,old,r);return;}
- if(action==='setPrix'){requireActor();priceList(bar.id,q.prices||[]);return;}
- if(action==='editBar'){requireAdmin();const before={...bar};const fields=barFields(q.bar||{});if(d.bars.some(b=>b.id!==bar.id&&!b.supprime&&key(b.nom)===key(fields.nom)))throw Error('Doublon');Object.assign(bar,fields,{statut:choice(q.bar.statut,STATUTS,'rouge'),demarchage:choice(q.bar.demarchage,DEMARCHAGE,DEMARCHAGE[0]),responsable:clean(q.bar.responsable,120),retour:clean(q.bar.retour,1500),shortlist:q.bar.shortlist===true});audit(bar.id,before,bar);return;}
- if(action==='setStatus'){
-  requireAdmin();
-  if(!STATUTS.includes(q.statut))throw Error('Statut inconnu');
-  const before=bar.statut;
-  bar.statut=q.statut;
-  audit(bar.id,before,bar.statut);
-  return;
- }
- if(action==='deleteBar'){requireAdmin();bar.supprime=true;audit(bar.id,false,true);return;}
- if(action==='deleteAvis'){requireAdmin();const i=d.avis.findIndex(a=>a.barId===bar.id&&a.identite===q.target);if(i<0)throw Error('Avis introuvable');audit(bar.id,d.avis[i],null);d.avis.splice(i,1);return;}
- if(action==='deletePrix'){requireAdmin();const i=d.prix.findIndex(p=>p.barId===bar.id&&key(p.article)===key(q.target));if(i<0)throw Error('Prix introuvable');audit(bar.id,d.prix[i],null);d.prix.splice(i,1);return;}
- throw Error('Action inconnue');}
-// === FIN MOTEUR PARTAGÉ ===
-const $=id=>document.getElementById(id), demo=!API_URL.trim()||new URL(location.href).searchParams.get('demo')==='1', esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), uid=()=>globalThis.crypto?.randomUUID?.()||'id-'+Date.now()+'-'+Math.random().toString(36).slice(2), now=()=>new Date().toISOString(), fmt=v=>v===''||v==null?'—':Number(v).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}), dt=v=>v?new Date(v).toLocaleDateString('fr-FR'):'—', opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join(''), val=(id)=>$(id)?.value??'', read=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}}, save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const DEMO={bars:[{id:'d1',nom:'Le Comptoir Cosmique',adresse:'Adresse fictive · Valenciennes',lat:50.3592,lng:3.523,type:'Bar à bières',statut:'vert',capacite:80,privatisable:'Oui',happy:'17h–19h',infos:'Exemple fictif',demarchage:'Partenariat accepté',shortlist:true},{id:'d2',nom:'Neon Social Club',adresse:'Adresse fictive · Valenciennes',lat:50.3568,lng:3.5208,type:'Bar à cocktails',statut:'orange',capacite:65,privatisable:'Je sais pas',demarchage:'Pas encore contacté'},{id:'d3',nom:'La Brasserie Lunaire',adresse:'Adresse fictive · Valenciennes',lat:50.3558,lng:3.5261,type:'Pub',statut:'jaune',capacite:120,privatisable:'Oui',demarchage:'En négociation'},{id:'d4',nom:'L’Éclipse',adresse:'Adresse fictive · Valenciennes',lat:50.361,lng:3.517,type:'Bar dansant',statut:'rouge',privatisable:'Non',demarchage:'Pas encore contacté'},{id:'d5',nom:'Le Dernier Verre',adresse:'Adresse fictive · Valenciennes',lat:50.3583,lng:3.5279,type:'Bar',statut:'ferme',infos:'Exemple d’établissement fermé'}].map(b=>({...b,date:now(),ajoutePar:'Démo',supprime:false})),avis:[{barId:'d1',prenom:'Camille',identite:'camille demo',global:9,prix:8,place:9,ambiance:9,accueil:10,commentaire:'Exemple de retour positif.',date:now()},{barId:'d1',prenom:'Alex',identite:'alex demo',global:8,prix:9,place:8,ambiance:8,accueil:9,date:now()},{barId:'d3',prenom:'Alex',identite:'alex demo',global:7,prix:7,place:10,ambiance:6,accueil:8,date:now()}],prix:[{barId:'d1',article:'Pinte (blonde)',prix:4,prenom:'Camille',date:now()},{barId:'d1',article:'Pinte en happy hour',prix:3,prenom:'Camille',date:now()},{barId:'d3',article:'Pinte (blonde)',prix:5,prenom:'Alex',date:now()}],history:[]};
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=v=>v===''||v==null?'—':Number(v).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}), dt=v=>v?new Date(v).toLocaleDateString('fr-FR'):'—', opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join(''), val=(id)=>$(id)?.value??'', read=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}}, save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const emptyData=()=>({bars:[],avis:[],prix:[],priceHistory:[]});
 let data=emptyData(), profile=read('barsva-profile',null), role='',sessionToken='',tab='map',map,layer,comp=new Set(),busy=false,modalType='',toastTimer;let favorites=read('barsva-favorites',{});const favKey=()=>profile?key(profile.prenom+' '+profile.nom):'anonymous';const favs=()=>favorites[favKey()]||[];const ident=()=>profile?.identifiant||'';async function makeIdentity(p){const text=key(p.prenom+' '+p.nom);if(globalThis.crypto?.subtle){const a=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return 'm-'+Array.from(new Uint8Array(a),v=>v.toString(16).padStart(2,'0')).join('')}let a=2166136261,b=5381;for(const c of text){a=Math.imul(a^c.charCodeAt(0),16777619);b=Math.imul(b,33)^c.charCodeAt(0)}return 'm-local-'+(a>>>0).toString(16)+(b>>>0).toString(16)};const bars=()=>data.bars.filter(b=>!b.supprime);const reviews=b=>data.avis.filter(a=>a.barId===b.id);const prices=b=>data.prix.filter(p=>p.barId===b.id);const mean=(b,k='global')=>{let n=reviews(b).map(a=>a[k]).filter(x=>x!==''&&x!=null&&Number.isFinite(Number(x)));return n.length?n.reduce((s,x)=>s+Number(x),0)/n.length:null};const score=(b,k)=>mean(b,k)?.toFixed(1).replace('.',',')||'—';const priceOf=(b,a)=>prices(b).find(p=>key(p.article)===key(a))?.prix;const status=b=>Object.prototype.hasOwnProperty.call(STATUS,b.statut)?STATUS[b.statut]:STATUS.rouge;const isClosed=b=>b.statut==='ferme';const visibleBars=()=>bars().filter(b=>!$('map-hide-closed').checked||!isClosed(b));const located=b=>b.lat!==''&&b.lng!==''&&b.lat!=null&&b.lng!=null&&Number.isFinite(+b.lat)&&Number.isFinite(+b.lng);const statusHTML=b=>`<span class="status" style="color:${isClosed(b)?'var(--text)':status(b)[0]}"><i class="dot${isClosed(b)?' closed-dot':''}" style="background:${status(b)[0]}"></i>${status(b)[1]}</span>`;const urlSafe=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:''}catch{return ''}};const photoSafe=v=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v||'')?v:urlSafe(v);
 function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),4500)}
@@ -98,7 +35,7 @@ function showAccess(message=''){
  $('access-code').value='';
  $('access-error').textContent=message;
  $('access-code').focus();
- showBanner(demo?'Mode démonstration · données locales':'');
+ showBanner('');
 }
 function leaveAccess(){
  const token=sessionToken;
@@ -128,7 +65,7 @@ $('access-form').onsubmit=async e=>{
   $('access').classList.add('hidden');
   $('app').classList.remove('hidden');
   for(const id of ['refresh','identity','access-logout'])$(id).classList.remove('hidden');
-  showBanner(demo?'Mode démonstration · données locales':'');
+  showBanner('');
   if(!map)initMap();
   if(tab==='map')map?.invalidateSize();
   render();
@@ -180,52 +117,8 @@ function profileDialog(next){
  };
 }
 
-const demoSessions=new Map();
-function demoRequest(q){
- if(q.action==='login'){
-  const rolesByCode=new Map([['demo-membre','member'],['demo-admin','admin'],['demo-proprio','owner']]);
-  const role=rolesByCode.get(q.code);
-  if(!role)throw Error('Code de démonstration incorrect');
-  const token=uid();
-  demoSessions.set(token,role);
-  return {role,token};
- }
- const role=demoSessions.get(q.token);
- if(!role)throw Object.assign(new Error('Connexion requise'),{code:'AUTH_REQUIRED'});
- if(q.action==='logout'){demoSessions.delete(q.token);return {};}
- if(OWNER_ACTIONS.includes(q.action)&&role!=='owner')throw Error('Réservé au propriétaire');
- if(ADMIN_ACTIONS.includes(q.action)&&!isAdmin(role))throw Error('Réservé à la team soirée');
-
- let db=read('barsva-demo-v1',DEMO);
- const backups=read('barsva-demo-backups',[]);
- const saveBackup=()=>{
-  const entry={id:uid(),name:now(),data:structuredClone(db)};
-  save('barsva-demo-backups',[entry,...backups].slice(0,10));
-  return entry.name;
- };
- const result=()=>({role,data:view_(db,role,key(q.identite))});
- if(q.action==='read')return result();
- if(q.action==='adminData')return {data:{...db,backups:role==='owner'?backups.map(({id,name})=>({id,name})):[]}};
- if(q.action==='export')return {data:db};
- if(q.action==='backup')return {file:saveBackup()};
- if(q.action==='restoreBackup'){
-  const entry=backups.find(x=>x.id===q.file);
-  if(!entry)throw Error('Sauvegarde introuvable');
-  saveBackup();
-  db=structuredClone(entry.data);
- }else{
-  const copy=structuredClone(db);
-  mutate(copy,q,role,uid,now);
-  if(['deleteBar','deleteAvis','deletePrix'].includes(q.action))saveBackup();
-  db=copy;
- }
- save('barsva-demo-v1',db);
- return result();
-}
-
 async function request(q){
  if(q.action!=='login')q={token:sessionToken,...q};
- if(demo)return demoRequest(q);
  const response=await fetch(API_URL,{
   method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},
   body:JSON.stringify(q),redirect:'follow',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'
@@ -245,13 +138,13 @@ async function sync(manual=false){
   data=result.data;
   render();
   $('sync').textContent='· Synchro '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-  if(!demo)showBanner('');
+  showBanner('');
   if(manual)toast('Données actualisées');
  }catch(error){
   if(token!==sessionToken)return;
   if(error.code==='AUTH_REQUIRED')showAccess(error.message);
   else{
-   if(!demo)showBanner('Connexion impossible — '+error.message);
+   showBanner('Connexion impossible — '+error.message);
    if(manual)toast(error.message);
   }
  }finally{syncing=false;}
@@ -380,15 +273,6 @@ for(const id of ['map-hide-closed','rank-hide-closed']){
 $('status-filter').onchange=()=>{
  if(val('status-filter')==='ferme')setHideClosed(false);
 };
-$('demo-hint').classList.toggle('hidden',!demo);
-if(API_URL.trim()){
- const demoUrl=new URL(location.href);
- if(demo)demoUrl.searchParams.delete('demo');
- else demoUrl.searchParams.set('demo','1');
- $('demo-link').href=demoUrl.href;
- $('demo-link').textContent=demo?'Revenir au site':'Essayer la démo';
- $('demo-link').classList.remove('hidden');
-}
 showAccess();
 setInterval(()=>sync(),CONFIG.refresh);
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
